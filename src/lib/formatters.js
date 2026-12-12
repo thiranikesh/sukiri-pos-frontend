@@ -58,6 +58,12 @@ export function toIsoDate(date) {
   return format(date, 'yyyy-MM-dd')
 }
 
+/** ("2026-12-06", "2026-12-12") -> "06/12/2026 – 12/12/2026"; one day -> "12/12/2026" */
+export function formatRange(from, to) {
+  if (!from) return ''
+  return from === to ? formatDate(from) : `${formatDate(from)} – ${formatDate(to)}`
+}
+
 /** "DINE_IN" -> "Dine-in" */
 export function humanize(value) {
   if (!value) return ''

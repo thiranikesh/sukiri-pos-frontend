@@ -14,6 +14,10 @@ import OrderListPage from '@/pages/orders/OrderListPage'
 import PosPage from '@/pages/pos/PosPage'
 import PrintBillPage from '@/pages/print/PrintBillPage'
 import PrintKotPage from '@/pages/print/PrintKotPage'
+import DiscountReportPage from '@/pages/reports/DiscountReportPage'
+import ItemSalesReportPage from '@/pages/reports/ItemSalesReportPage'
+import LowStockReportPage from '@/pages/reports/LowStockReportPage'
+import RevenueReportPage from '@/pages/reports/RevenueReportPage'
 import SettingsPage from '@/pages/settings/SettingsPage'
 import UserListPage from '@/pages/users/UserListPage'
 import HomeRoute from '@/routes/HomeRoute'
@@ -46,6 +50,10 @@ export default function AppRoutes() {
 
           <Route element={<RoleRoute roles={['ADMIN']} />}>
             <Route path="ingredients/:id" element={<IngredientDetailPage />} />
+            <Route path="reports/revenue" element={<RevenueReportPage />} />
+            <Route path="reports/items" element={<ItemSalesReportPage />} />
+            <Route path="reports/discounts" element={<DiscountReportPage />} />
+            <Route path="reports/low-stock" element={<LowStockReportPage />} />
             <Route path="users" element={<UserListPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>

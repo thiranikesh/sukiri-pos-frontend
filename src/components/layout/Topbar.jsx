@@ -11,10 +11,11 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from '@/components/ui/dropdown-menu'
+import LowStockBadge from '@/components/layout/LowStockBadge'
 import { useAuth } from '@/hooks/useAuth'
 
 export default function Topbar({ children }) {
-  const { user, logout } = useAuth()
+  const { user, isAdmin, logout } = useAuth()
   const navigate = useNavigate()
   const initials = (user?.fullName || user?.username || '?')
     .split(' ')
@@ -31,6 +32,7 @@ export default function Topbar({ children }) {
   return (
     <header className="flex h-14 shrink-0 items-center justify-end gap-3 border-b bg-background px-4 print:hidden">
       {children}
+      {isAdmin && <LowStockBadge />}
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <Button variant="ghost" className="h-10 gap-2 px-2">

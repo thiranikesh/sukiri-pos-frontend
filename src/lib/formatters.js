@@ -40,7 +40,11 @@ export function formatTime(value) {
 /** (2.5, 'KG') -> "2.500 KG" */
 export function formatQty(value, unit) {
   const n = Number(value ?? 0)
-  return `${n.toFixed(3)}${unit ? ` ${unit}` : ''}`
+  const text = n.toLocaleString('en-US', {
+    minimumFractionDigits: unit === 'PCS' ? 0 : 3,
+    maximumFractionDigits: 3,
+  })
+  return `${text}${unit ? ` ${unit}` : ''}`
 }
 
 /** 45 -> "45.00%", null -> "—" */

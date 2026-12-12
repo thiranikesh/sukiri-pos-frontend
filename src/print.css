@@ -1,0 +1,41 @@
+/*
+ * 80mm thermal receipt printing (spec §4.8). Uses a *named* page so these rules apply only to
+ * receipts; A4 report printing keeps the browser default page.
+ */
+@page receipt {
+  size: 80mm auto;
+  margin: 0;
+}
+
+.receipt-page {
+  page: receipt;
+  width: 72mm;
+  margin: 0 auto;
+  padding: 2mm 0;
+  color: #000;
+  background: #fff;
+  font-family: "Courier New", ui-monospace, monospace;
+  font-size: 12px;
+  line-height: 1.35;
+}
+
+.receipt-page hr {
+  border: 0;
+  border-top: 1px dashed #000;
+  margin: 4px 0;
+}
+
+.receipt-page hr.double {
+  border-top: 3px double #000;
+}
+
+@media print {
+  html,
+  body {
+    background: #fff !important;
+    margin: 0;
+  }
+  .no-print {
+    display: none !important;
+  }
+}

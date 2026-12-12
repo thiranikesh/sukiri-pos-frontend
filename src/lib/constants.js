@@ -9,4 +9,4 @@ export const MOVEMENT_TYPES = ['PURCHASE', 'USAGE', 'WASTAGE', 'ADJUSTMENT']
 
 export const DEFAULT_PAGE_SIZE = 20
 
-export const STORAGE_KEYS = { TOKEN: 'sukiri_token', USER: 'sukiri_user' }
+export const STORAGE_KEYS = { TOKEN: 'sukiri_token', USER: 'sukiri_user', KOT_PREFIX: 'sukiri_kot_' }

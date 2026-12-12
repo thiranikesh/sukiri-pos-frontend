@@ -1,11 +1,17 @@
 import { Route, Routes } from 'react-router-dom'
 import AppLayout from '@/components/layout/AppLayout'
+import PrintLayout from '@/components/layout/PrintLayout'
 import ChangePasswordPage from '@/pages/auth/ChangePasswordPage'
 import LoginPage from '@/pages/auth/LoginPage'
 import CustomerDetailPage from '@/pages/customers/CustomerDetailPage'
 import CustomerListPage from '@/pages/customers/CustomerListPage'
 import NotFoundPage from '@/pages/errors/NotFoundPage'
 import ItemListPage from '@/pages/items/ItemListPage'
+import OrderDetailPage from '@/pages/orders/OrderDetailPage'
+import OrderListPage from '@/pages/orders/OrderListPage'
+import PosPage from '@/pages/pos/PosPage'
+import PrintBillPage from '@/pages/print/PrintBillPage'
+import PrintKotPage from '@/pages/print/PrintKotPage'
 import SettingsPage from '@/pages/settings/SettingsPage'
 import UserListPage from '@/pages/users/UserListPage'
 import HomeRoute from '@/routes/HomeRoute'
@@ -18,9 +24,19 @@ export default function AppRoutes() {
       <Route path="/login" element={<LoginPage />} />
 
       <Route element={<ProtectedRoute />}>
+        {/* 80mm receipts, loaded in a hidden iframe by lib/print.js */}
+        <Route path="print" element={<PrintLayout />}>
+          <Route path="bill/:id" element={<PrintBillPage />} />
+          <Route path="kot/:key" element={<PrintKotPage />} />
+        </Route>
+
         <Route element={<AppLayout />}>
           <Route index element={<HomeRoute />} />
           <Route path="change-password" element={<ChangePasswordPage />} />
+          <Route path="pos" element={<PosPage />} />
+          <Route path="pos/orders/:orderId" element={<PosPage />} />
+          <Route path="orders" element={<OrderListPage />} />
+          <Route path="orders/:id" element={<OrderDetailPage />} />
           <Route path="customers" element={<CustomerListPage />} />
           <Route path="customers/:id" element={<CustomerDetailPage />} />
           <Route path="items" element={<ItemListPage />} />

@@ -6,6 +6,8 @@ import LoginPage from '@/pages/auth/LoginPage'
 import CustomerDetailPage from '@/pages/customers/CustomerDetailPage'
 import CustomerListPage from '@/pages/customers/CustomerListPage'
 import NotFoundPage from '@/pages/errors/NotFoundPage'
+import IngredientDetailPage from '@/pages/ingredients/IngredientDetailPage'
+import IngredientListPage from '@/pages/ingredients/IngredientListPage'
 import ItemListPage from '@/pages/items/ItemListPage'
 import OrderDetailPage from '@/pages/orders/OrderDetailPage'
 import OrderListPage from '@/pages/orders/OrderListPage'
@@ -40,8 +42,10 @@ export default function AppRoutes() {
           <Route path="customers" element={<CustomerListPage />} />
           <Route path="customers/:id" element={<CustomerDetailPage />} />
           <Route path="items" element={<ItemListPage />} />
+          <Route path="ingredients" element={<IngredientListPage />} />
 
           <Route element={<RoleRoute roles={['ADMIN']} />}>
+            <Route path="ingredients/:id" element={<IngredientDetailPage />} />
             <Route path="users" element={<UserListPage />} />
             <Route path="settings" element={<SettingsPage />} />
           </Route>

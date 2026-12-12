@@ -1,0 +1,14 @@
+{
+	"folders": [
+		{
+			"path": "."
+		},
+		{
+			"path": "../sukiri_pos"
+		},
+		{
+			"path": "../docs"
+		}
+	],
+	"settings": {}
+}
